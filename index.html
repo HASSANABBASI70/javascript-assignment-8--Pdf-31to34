@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Date Methods Assignment</title>
+</head>
+<body>
+
+<h2>JavaScript Date Methods Assignment</h2>
+<p id="output"></p>
+
+<script>
+
+// 1. Current Date & Time
+var now = new Date();
+document.write("<h3>1. Current Date & Time:</h3>" + now + "<br><br>");
+
+// 2. Current Month in words
+var months = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+alert("Current Month: " + months[now.getMonth()]);
+
+// 3. First 3 letters of current day
+var days = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+alert("Today is: " + days[now.getDay()]);
+
+// 4. Fun day (Saturday/Sunday)
+if(now.getDay() === 0 || now.getDay() === 6){
+    alert("It's Fun day");
+}
+
+// 5. First or Last days of month
+if(now.getDate() < 16){
+    alert("First fifteen days of the month");
+} else {
+    alert("Last days of the month");
+}
+
+// 6. Minutes since Jan 1, 1970
+var minutes = Math.floor(now.getTime() / (1000 * 60));
+document.write("<h3>6. Minutes since Jan 1, 1970:</h3>" + minutes + "<br><br>");
+
+// 7. AM or PM
+if(now.getHours() < 12){
+    alert("It's AM");
+} else {
+    alert("It's PM");
+}
+
+// 8. Last day of last month of 2020
+var laterDate = new Date(2020, 11, 31);
+document.write("<h3>8. Last date of 2020:</h3>" + laterDate + "<br><br>");
+
+// 9. Days since 1st Ramadan (June 18, 2015)
+var ramadan = new Date("June 18, 2015");
+var diffDays = Math.floor((now - ramadan) / (1000 * 60 * 60 * 24));
+alert("Days passed since 1st Ramadan: " + diffDays);
+
+// 10. Seconds since beginning of 2015
+var start2015 = new Date("Jan 1, 2015");
+var seconds = Math.floor((now - start2015) / 1000);
+document.write("<h3>10. Seconds since 2015:</h3>" + seconds + "<br><br>");
+
+// 11. Add 1 hour
+var current = new Date();
+current.setHours(current.getHours() + 1);
+document.write("<h3>11. One hour ahead:</h3>" + current + "<br><br>");
+
+// 12. 100 years back
+var oldDate = new Date();
+oldDate.setFullYear(oldDate.getFullYear() - 100);
+alert("100 years back: " + oldDate);
+
+// 13. Age & Birth Year
+var age = prompt("Enter your age:");
+var year = now.getFullYear();
+var birthYear = year - age;
+document.write("<h3>13. Birth Year:</h3>" + birthYear + "<br><br>");
+
+// 14. K-Electric Bill
+var customerName = "Ali Khan";
+var currentMonth = months[now.getMonth()];
+var units = 350;
+var chargesPerUnit = 16;
+var netAmount = (units * chargesPerUnit).toFixed(2);
+var lateCharges = 500;
+var grossAmount = (parseFloat(netAmount) + lateCharges).toFixed(2);
+
+document.write("<h3>K-Electric Bill</h3>");
+document.write("Customer Name: " + customerName + "<br>");
+document.write("Month: " + currentMonth + "<br>");
+document.write("Units: " + units + "<br>");
+document.write("Charges per unit: " + chargesPerUnit + "<br>");
+document.write("Net Amount: " + netAmount + "<br>");
+document.write("Late Charges: " + lateCharges + "<br>");
+document.write("Gross Amount: " + grossAmount + "<br>");
+
+</script>
+
+</body>
+</html>
